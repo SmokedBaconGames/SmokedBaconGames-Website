@@ -163,7 +163,7 @@ h1, h2, h3 {
 /* ---------- Game cards ---------- */
 .cards {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 24px;
 }
 .card {
@@ -189,6 +189,8 @@ h1, h2, h3 {
 .card__art--1 { background: #f7fdda; }
 .card__art--2 { background: linear-gradient(135deg, #2a201b, #3b2c24); }
 .card__art--3 { background: linear-gradient(135deg, #2a201b, #3b2c24); }
+.card__art--4 { background: #c9a8f0; }
+.card__art--4 img { object-fit: cover; }
 .card h3 { font-size: 1.35rem; margin: 12px 0 6px; }
 .card p { color: var(--muted); font-size: .97rem; }
 
@@ -252,6 +254,24 @@ h1, h2, h3 {
   transition: border-color .15s ease, color .15s ease;
 }
 .socials a:hover { border-color: var(--orange); color: var(--orange); }
+
+/* ---------- Play ---------- */
+.card__play { margin-top: 16px; }
+.nav__links a[aria-current="page"] { color: var(--ink); }
+.play { text-align: center; }
+.play .section__lead { margin: 0 auto 28px; }
+.player {
+  width: 100%;
+  max-width: 405px;
+  margin: 0 auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hover);
+  overflow: hidden;
+  background: var(--ink);
+}
+.player iframe { display: block; width: 100%; height: auto; aspect-ratio: 405 / 740; border: 0; }
+.player__note { margin-top: 18px; font-size: .92rem; color: var(--muted); }
+.player__note a { color: var(--orange); font-weight: 500; }
 
 /* ---------- Footer ---------- */
 .footer {

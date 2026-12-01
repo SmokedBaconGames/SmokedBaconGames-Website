@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Play — Smoked Bacon Games</title>
+  <meta name="description" content="Play Sweet Merge by Smoked Bacon Games right in your browser.">
+
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="../" class="nav__brand">
+        <img src="../assets/logo.png" alt="" width="40" height="36">
+        <span>Smoked Bacon Games</span>
+      </a>
+      <button class="nav__toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      <nav class="nav__links">
+        <a href="../#games">Games</a>
+        <a href="../#about">About</a>
+        <a href="./" aria-current="page">Play</a>
+        <a href="../#contact" class="btn btn--small">Say hi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section play">
+      <div class="container">
+        <span class="eyebrow">Play now</span>
+        <h2 class="section__title">Sweet Merge</h2>
+        <p class="section__lead">Runs right in your browser. Use the fullscreen button in the bottom corner for the best view.</p>
+
+        <div class="player">
+          <iframe src="https://itch.io/embed-upload/20984775?color=17110e" title="Sweet Merge" allow="fullscreen; autoplay" allowfullscreen width="405" height="740"></iframe>
+        </div>
+
+        <p class="player__note">Trouble loading? <a href="https://smokedbacongames.itch.io/sweet-merge" target="_blank" rel="noopener">Play Sweet Merge on itch.io</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year"></span> Smoked Bacon Games. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>
