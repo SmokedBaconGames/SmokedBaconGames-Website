@@ -245,3 +245,25 @@ content:
           - { name: label, label: Label, type: string }
           - { name: email, label: Email, type: string }
           - { name: url, label: URL, type: string }
+
+  - name: homepage-games
+    label: Homepage games
+    type: file
+    path: _data/games.yml
+    fields:
+      - name: games
+        label: Game cards (drag to reorder)
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string, required: true }
+          - { name: image, label: Picture, type: image, description: "Leave empty to show the icon below instead." }
+          - { name: icon, label: Icon (emoji), type: string, description: "Shown when there is no picture, e.g. 🐛 🔒 🎮" }
+          - { name: background, label: Background colour, type: string, description: "Behind the picture/icon. A colour like #c9a8f0, or a CSS gradient." }
+          - { name: image_fit, label: Picture fit, type: select, default: contain, options: { values: [contain, cover] }, description: "contain = whole picture visible, cover = fills the box (may crop)." }
+          - { name: tag, label: Tag, type: string, description: "e.g. Play now, In development, Prototype, Unannounced" }
+          - { name: tag_style, label: Tag style, type: select, default: highlight, options: { values: [highlight, muted] }, description: "highlight = orange, muted = beige" }
+          - { name: description, label: Description, type: text }
+          - { name: presskit, label: Press kit link, type: string, description: "Clicking the card opens this, e.g. /presskit/morang/ . Leave empty for a non-clickable card." }
+          - { name: button_label, label: Button text (optional), type: string, description: "e.g. Play in browser" }
+          - { name: button_url, label: Button link, type: string, description: "e.g. /play/ or a store page" }

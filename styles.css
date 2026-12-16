@@ -558,3 +558,13 @@ a.pk-badge:hover { transform: translateY(-1px); filter: brightness(1.12); }
 .pk-lib__studio strong { font-family: "Space Grotesk", sans-serif; font-size: 1.2rem; }
 .pk-lib__studio > span:nth-child(2) span { color: var(--muted); font-size: .92rem; }
 .pk-lib__arrow { margin-left: auto; font-size: 1.4rem; color: var(--orange); }
+
+/* ---------- Clickable homepage game cards ---------- */
+.card { position: relative; display: flex; flex-direction: column; }
+.card__link { color: inherit; text-decoration: none; }
+.card__link::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.card--link { cursor: pointer; }
+.card--link:hover h3 { color: var(--orange); }
+.card__play { position: relative; z-index: 1; align-self: flex-start; }
+.card__more { margin-top: auto; padding-top: 14px; font-size: .9rem; font-weight: 600; color: var(--orange-dark); }
+.card .tag { align-self: flex-start; }

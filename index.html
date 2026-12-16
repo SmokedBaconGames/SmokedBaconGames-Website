@@ -66,35 +66,27 @@
         <p class="section__lead">Our first games are sizzling away. Here's a sneak peek.</p>
 
         <div class="cards">
-          <article class="card">
-            <div class="card__art card__art--4">
-              <img src="assets/sweet-merge.png" alt="Sweet Merge: a donut, a jelly cake and a chocolate treat" width="512" height="512" loading="lazy">
+          {%- for g in site.data.games.games %}
+          {%- assign has_kit = false -%}{%- if g.presskit and g.presskit != empty -%}{%- assign has_kit = true -%}{%- endif %}
+          <article class="card{% if has_kit %} card--link{% endif %}">
+            <div class="card__art" style="background: {{ g.background | default: '#fbeee2' }}">
+              {%- if g.image and g.image != empty %}
+              <img src="{{ g.image }}" alt="{{ g.name | escape }}" loading="lazy"{% if g.image_fit == 'cover' %} style="object-fit: cover"{% endif %}>
+              {%- else %}{{ g.icon }}{% endif %}
             </div>
-            <span class="tag">Play now</span>
-            <h3>Sweet Merge</h3>
-            <p>A sweet little merge game. Combine treats to bake bigger and tastier ones.</p>
-            <a href="play/" class="btn btn--small card__play">Play in browser</a>
+            {%- if g.tag and g.tag != empty %}
+            <span class="tag{% if g.tag_style == 'muted' %} tag--muted{% endif %}">{{ g.tag }}</span>
+            {%- endif %}
+            <h3>{% if has_kit %}<a href="{{ g.presskit }}" class="card__link">{{ g.name }}</a>{% else %}{{ g.name }}{% endif %}</h3>
+            <p>{{ g.description }}</p>
+            {%- if g.button_label and g.button_label != empty %}
+            <a href="{{ g.button_url }}" class="btn btn--small card__play">{{ g.button_label }}</a>
+            {%- endif %}
+            {%- if has_kit %}
+            <span class="card__more">Press kit →</span>
+            {%- endif %}
           </article>
-          <article class="card">
-            <div class="card__art card__art--1">
-              <img src="assets/kawaii-toy-sort.png" alt="Kawaii Toy Sort: a pile of cute plush toys" width="1197" height="918" loading="lazy">
-            </div>
-            <span class="tag">In development</span>
-            <h3>Kawaii Toy Sort</h3>
-            <p>A cozy sorting game. Tidy up shelves full of adorable toys and find the perfect spot for each one.</p>
-          </article>
-          <article class="card">
-            <div class="card__art card__art--2">🐛</div>
-            <span class="tag tag--muted">Prototype</span>
-            <h3>Who Counted the Bugs Wrong</h3>
-            <p>A tower defense game where someone badly miscounted. Hold the line against millions of bugs.</p>
-          </article>
-          <article class="card">
-            <div class="card__art card__art--3">🔒</div>
-            <span class="tag tag--muted">Unannounced</span>
-            <h3>Top Secret Project</h3>
-            <p>Something new is cooking. Follow along to be first in line when we reveal it.</p>
-          </article>
+          {%- endfor %}
         </div>
       </div>
     </section>
