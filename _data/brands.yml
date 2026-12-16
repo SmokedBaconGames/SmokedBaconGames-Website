@@ -1,0 +1,28 @@
+# Badge icon + colour, matched against platform / social names (lowercase "contains").
+# First match wins, so keep longer names above shorter ones.
+- { match: twitch, icon: twitch, color: "#9146ff" }
+- { match: steam, icon: steam, color: "#1b2838" }
+- { match: itch, icon: itchdotio, color: "#fa5c5c" }
+- { match: google play, icon: googleplay, color: "#01875f" }
+- { match: android, icon: android, color: "#01875f" }
+- { match: app store, icon: appstore, color: "#0d96f6" }
+- { match: ios, icon: apple, color: "#000000" }
+- { match: mac, icon: apple, color: "#000000" }
+- { match: epic, icon: epicgames, color: "#313131" }
+- { match: gog, icon: gogdotcom, color: "#86328a" }
+- { match: switch, icon: nintendoswitch, color: "#e60012" }
+- { match: playstation, icon: playstation, color: "#0070d1" }
+- { match: ps5, icon: playstation, color: "#0070d1" }
+- { match: xbox, icon: globe, color: "#107c10" }
+- { match: kickstarter, icon: kickstarter, color: "#05ce78" }
+- { match: discord, icon: discord, color: "#5865f2" }
+- { match: reddit, icon: reddit, color: "#ff4500" }
+- { match: youtube, icon: youtube, color: "#ff0000" }
+- { match: instagram, icon: instagram, color: "#e4405f" }
+- { match: tiktok, icon: tiktok, color: "#000000" }
+- { match: bluesky, icon: bluesky, color: "#0285ff" }
+- { match: facebook, icon: facebook, color: "#0866ff" }
+- { match: threads, icon: threads, color: "#000000" }
+- { match: patreon, icon: patreon, color: "#000000" }
+- { match: twitter, icon: x, color: "#000000" }
+- { match: x, icon: x, color: "#000000" }

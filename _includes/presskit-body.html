@@ -1,0 +1,317 @@
+{% comment %}
+  Press kit page, presskit() format by Rami Ismail.
+  kind="game":   a game kit from _presskit/*.md
+  kind="studio": the studio kit from _data/studio.yml
+  Empty fields and sections are hidden automatically.
+  (Liquid note: "" counts as true, so text fields are checked with `x and x != empty`.)
+{% endcomment %}
+{% assign k = include.kit %}
+{% assign studio = site.data.studio %}
+{% if include.kind == "studio" %}
+  {% assign name = studio.name %}
+  {% assign developer = studio.name %}
+  {% assign kits = site.presskit | where_exp: "d", "d.listed != false" | sort: "title" %}
+  {% assign social = k.social %}
+{% else %}
+  {% assign name = k.title %}
+  {% assign developer = k.developer | default: studio.name %}
+  {% assign social = k.social | default: studio.social %}
+{% endif %}
+{% assign dev_location = k.developer_location | default: studio.based_in %}
+{% assign cover = k.cover_image | default: "/assets/logo.png" %}
+{% assign zip_base = name | slugify %}
+{% assign zip_shots = zip_base | append: "-screenshots" %}
+{% assign zip_logos = zip_base | append: "-logos" %}
+
+{% comment %} Collect file URLs for the ZIP buttons (skipping empty ones). {% endcomment %}
+{% capture shots_csv %}{% for i in k.screenshots %}{% if i.image and i.image != empty %}{{ i.image }}|{% endif %}{% endfor %}{% endcapture %}
+{% capture logos_csv %}{% for i in k.logos %}{% if i.image and i.image != empty %}{{ i.image }}|{% endif %}{% endfor %}{% endcapture %}
+{% capture art_csv %}{% if k.cover_image and k.cover_image != empty %}{{ k.cover_image }}|{% endif %}{% if k.header_image and k.header_image != empty %}{{ k.header_image }}|{% endif %}{% for i in k.key_art %}{% if i.image and i.image != empty %}{{ i.image }}|{% endif %}{% endfor %}{% endcapture %}
+{% assign shot_files = shots_csv | strip | split: "|" %}
+{% assign logo_files = logos_csv | strip | split: "|" %}
+{% assign art_files = art_csv | strip | split: "|" %}
+{% assign all_files = art_files | concat: shot_files | concat: logo_files | uniq %}
+
+{% comment %} Which sections have content (drives the side nav). {% endcomment %}
+{% assign has_desc = false %}
+{% if k.pitch and k.pitch != empty %}{% assign has_desc = true %}{% endif %}
+{% if k.description and k.description != empty %}{% assign has_desc = true %}{% endif %}
+{% assign has_media = false %}{% if k.trailers.size > 0 or shot_files.size > 0 %}{% assign has_media = true %}{% endif %}
+{% assign has_branding = false %}{% if logo_files.size > 0 or k.key_art.size > 0 %}{% assign has_branding = true %}{% endif %}
+{% assign has_accolades = false %}{% if k.awards.size > 0 or k.quotes.size > 0 %}{% assign has_accolades = true %}{% endif %}
+
+<div class="pk{% if k.theme == 'dark' %} pk--dark{% endif %}">
+
+  <div class="pk-banner"{% if k.header_image and k.header_image != empty %} style="background-image: url('{{ k.header_image }}')"{% endif %}></div>
+
+  <div class="container pk-grid">
+
+    {% if k.listed == false %}
+    <p class="pk-notice">Unlisted: this press kit is hidden from the press kit library on the live site. Share the link directly.</p>
+    {% endif %}
+
+    <!-- ===== Left: cover, title, nav, download ===== -->
+    <aside class="pk-side">
+      <img class="pk-cover" src="{{ cover }}" alt="{{ name }} cover art">
+      <h1 class="pk-title">{{ name }}</h1>
+      {% if include.kind == "game" %}<p class="pk-by">By {{ developer }}</p>{% elsif k.tagline and k.tagline != empty %}<p class="pk-by">{{ k.tagline }}</p>{% endif %}
+
+      <nav class="pk-nav">
+        <a href="#factsheet">Factsheet</a>
+        {% if has_desc %}<a href="#description">Description</a>{% endif %}
+        {% if include.kind == "studio" and kits.size > 0 %}<a href="#projects">Projects</a>{% endif %}
+        {% if has_media %}<a href="#media">Media</a>{% endif %}
+        {% if has_branding %}<a href="#branding">Branding</a>{% endif %}
+        {% if has_accolades %}<a href="#accolades">Accolades</a>{% endif %}
+        <a href="#about">{% if include.kind == "game" %}About team{% else %}Team &amp; contact{% endif %}</a>
+      </nav>
+
+      {% if k.press_zip and k.press_zip != empty %}
+        <a class="pk-zip pk-zip--big" href="{{ k.press_zip }}" download>{% include icons/download.svg %}<span>Download press kit</span></a>
+      {% else %}
+        {% include zip-button.html files=all_files name=zip_base label="Download images" class="pk-zip pk-zip--big" %}
+      {% endif %}
+
+      <a class="pk-back" href="/presskit/">← All press kits</a>
+    </aside>
+
+    <!-- ===== Right ===== -->
+    <div class="pk-content">
+      <div class="pk-top">
+
+        <!-- Factsheet -->
+        <section class="pk-facts" id="factsheet">
+          <h2 class="pk-h2">Factsheet</h2>
+          <dl>
+            <dt>Developer:</dt>
+            <dd>{% if include.kind == "game" and developer == studio.name %}<a href="/presskit/studio/">{{ developer }}</a>{% else %}{{ developer }}{% endif %}{% if dev_location and dev_location != empty %}<br>Based in {{ dev_location }}{% endif %}</dd>
+
+            {% if k.publisher and k.publisher != empty %}
+            <dt>Publisher:</dt>
+            <dd>{{ k.publisher }}{% if k.publisher_location and k.publisher_location != empty %}<br>Based in {{ k.publisher_location }}{% endif %}</dd>
+            {% endif %}
+
+            {% if include.kind == "studio" and k.founded and k.founded != empty %}
+            <dt>Founding date:</dt><dd>{{ k.founded }}</dd>
+            {% endif %}
+
+            {% if k.platforms.size > 0 %}
+            <dt>Platform{% if k.platforms.size > 1 %}s{% endif %}:</dt>
+            <dd class="pk-badges">{% for p in k.platforms %}{% include badge.html name=p.name url=p.url %}{% endfor %}</dd>
+            {% endif %}
+
+            {% if social.size > 0 %}
+            <dt>Social media:</dt>
+            <dd class="pk-badges">{% for s in social %}{% include badge.html name=s.name url=s.url %}{% endfor %}</dd>
+            {% endif %}
+
+            {% if k.website and k.website != empty %}
+            <dt>Website:</dt>
+            <dd class="pk-badges">{% include badge.html name="Official website" url=k.website style="light" %}</dd>
+            {% endif %}
+
+            {% if include.kind == "studio" and k.press_contact and k.press_contact != empty %}
+            <dt>Press / business contact:</dt><dd><a href="mailto:{{ k.press_contact }}">{{ k.press_contact }}</a></dd>
+            {% endif %}
+
+            {% if k.release_status and k.release_status != empty %}
+            <dt>Release status:</dt><dd>{{ k.release_status }}</dd>
+            {% endif %}
+
+            {% if k.release_dates.size > 0 %}
+            <dt>Release date:</dt>
+            <dd>{% for r in k.release_dates %}{% if r.platform and r.platform != empty %}{{ r.platform }} – {% endif %}{{ r.date }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd>
+            {% endif %}
+
+            {% if k.prices.size > 0 %}
+            <dt>Regular price:</dt>
+            <dd>{% for p in k.prices %}{% if p.platform and p.platform != empty %}{{ p.platform }} – {% endif %}{{ p.price }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd>
+            {% endif %}
+
+            {% if k.genres.size > 0 %}
+            <dt>Genres:</dt><dd>{{ k.genres | join: ", " }}</dd>
+            {% endif %}
+
+            {% if k.languages and k.languages != empty %}
+            <dt>Languages:</dt><dd>{{ k.languages }}</dd>
+            {% endif %}
+
+            {% if include.kind == "studio" and kits.size > 0 %}
+            <dt>Releases:</dt>
+            <dd>{% for g in kits %}<a href="{{ g.url }}">{{ g.title }}</a>{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd>
+            {% endif %}
+          </dl>
+        </section>
+
+        <!-- Pitch + description -->
+        <div class="pk-text" id="description">
+          {% if k.pitch and k.pitch != empty %}
+          <section class="pk-block">
+            <h2 class="pk-h2">Pitch</h2>
+            <div class="pk-prose">{{ k.pitch | markdownify }}</div>
+          </section>
+          {% endif %}
+
+          {% if k.description and k.description != empty %}
+          <section class="pk-block">
+            <h2 class="pk-h2">Description</h2>
+            {% if k.description_heading and k.description_heading != empty %}<p class="pk-lead">{{ k.description_heading }}</p>{% endif %}
+            <div class="pk-prose">{{ k.description | markdownify }}</div>
+          </section>
+          {% endif %}
+
+          {% if k.features.size > 0 %}
+          <section class="pk-block">
+            <h3 class="pk-h3">Features</h3>
+            <ul class="pk-list">{% for f in k.features %}<li>{{ f | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>{% endfor %}</ul>
+          </section>
+          {% endif %}
+
+          {% if k.history and k.history != empty %}
+          <section class="pk-block">
+            <h3 class="pk-h3">History</h3>
+            <div class="pk-prose">{{ k.history | markdownify }}</div>
+          </section>
+          {% endif %}
+        </div>
+      </div>
+
+      {% if include.kind == "studio" and kits.size > 0 %}
+      <section class="pk-sec" id="projects">
+        <h2 class="pk-h2">Projects</h2>
+        <div class="pk-projects">
+          {% for g in kits %}
+          <a class="pk-project" href="{{ g.url }}">
+            <img src="{{ g.cover_image | default: g.header_image | default: '/assets/logo.png' }}" alt="" loading="lazy">
+            <strong>{{ g.title }}</strong>
+            {% if g.release_status and g.release_status != empty %}<span>{{ g.release_status }}</span>{% endif %}
+          </a>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+
+      <!-- Media -->
+      {% if has_media %}
+      <section class="pk-sec" id="media">
+        <h2 class="pk-h2">Media</h2>
+
+        {% if k.trailers.size > 0 %}
+        <h3 class="pk-h3">Trailers</h3>
+        <div class="pk-trailers">
+          {% for v in k.trailers %}
+          <figure class="pk-trailer">
+            <figcaption>
+              {% if v.url and v.url != empty %}<a href="{{ v.url }}" target="_blank" rel="noopener">{{ v.title | default: "Trailer" }} (link)</a>{% else %}<span>{{ v.title | default: "Trailer" }}</span>{% endif %}
+              {% if v.file and v.file != empty %}<a class="pk-dl" href="{{ v.file }}" download>{% include icons/download.svg %} Download video</a>{% endif %}
+            </figcaption>
+            {% if v.file and v.file != empty %}
+              <video class="pk-video" src="{{ v.file }}" controls preload="metadata"{% if v.poster and v.poster != empty %} poster="{{ v.poster }}"{% endif %}></video>
+            {% elsif v.url contains "youtu" %}
+              {% assign yt = v.url | split: "v=" | last | split: "&" | first | split: "?" | first | split: "/" | last %}
+              <div class="pk-video"><iframe src="https://www.youtube-nocookie.com/embed/{{ yt }}" title="{{ v.title | escape }}" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+            {% endif %}
+          </figure>
+          {% endfor %}
+        </div>
+        {% if k.monetization and k.monetization != empty %}<p class="pk-note">{{ k.monetization }}</p>{% endif %}
+        {% endif %}
+
+        {% if shot_files.size > 0 %}
+        <h3 class="pk-h3">Screenshots</h3>
+        {% include zip-button.html files=shot_files name=zip_shots label="Download all screenshots as ZIP" %}
+        <div class="pk-gallery">
+          {% for i in k.screenshots %}{% if i.image and i.image != empty %}
+          <a href="{{ i.image }}" target="_blank"><img src="{{ i.image }}" alt="{{ i.caption | default: name | escape }}" loading="lazy">{% if i.caption and i.caption != empty %}<span>{{ i.caption }}</span>{% endif %}</a>
+          {% endif %}{% endfor %}
+        </div>
+        {% endif %}
+      </section>
+      {% endif %}
+
+      <!-- Branding -->
+      {% if has_branding %}
+      <section class="pk-sec" id="branding">
+        <h2 class="pk-h2">Branding</h2>
+
+        {% if logo_files.size > 0 %}
+        <h3 class="pk-h3">Logos</h3>
+        {% include zip-button.html files=logo_files name=zip_logos label="Download all logos as ZIP" %}
+        <div class="pk-gallery pk-gallery--logos">
+          {% for i in k.logos %}{% if i.image and i.image != empty %}
+          <a href="{{ i.image }}" target="_blank"><img src="{{ i.image }}" alt="{{ i.caption | default: name | escape }}" loading="lazy">{% if i.caption and i.caption != empty %}<span>{{ i.caption }}</span>{% endif %}</a>
+          {% endif %}{% endfor %}
+        </div>
+        {% endif %}
+
+        {% if k.key_art.size > 0 %}
+        <h3 class="pk-h3">Key art</h3>
+        <div class="pk-gallery">
+          {% for i in k.key_art %}{% if i.image and i.image != empty %}
+          <a href="{{ i.image }}" target="_blank"><img src="{{ i.image }}" alt="{{ i.caption | default: name | escape }}" loading="lazy">{% if i.caption and i.caption != empty %}<span>{{ i.caption }}</span>{% endif %}</a>
+          {% endif %}{% endfor %}
+        </div>
+        {% endif %}
+      </section>
+      {% endif %}
+
+      <!-- Accolades -->
+      {% if has_accolades %}
+      <section class="pk-sec" id="accolades">
+        <h2 class="pk-h2">Accolades</h2>
+
+        {% if k.awards.size > 0 %}
+        <h3 class="pk-h3">Awards &amp; recognition</h3>
+        <ul class="pk-list">{% for a in k.awards %}<li><strong>{{ a.title }}</strong>{% if a.detail and a.detail != empty %} – {{ a.detail }}{% endif %}</li>{% endfor %}</ul>
+        {% endif %}
+
+        {% if k.quotes.size > 0 %}
+        <h3 class="pk-h3">Pullquotes</h3>
+        <ul class="pk-list pk-quotes">
+          {% for q in k.quotes %}
+          <li><em>“{{ q.quote }}”</em> —{% if q.author and q.author != empty %} {{ q.author }},{% endif %} {% if q.url and q.url != empty %}<a href="{{ q.url }}" target="_blank" rel="noopener">{{ q.outlet }}</a>{% else %}{{ q.outlet }}{% endif %}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </section>
+      {% endif %}
+
+      <!-- About -->
+      <section class="pk-sec" id="about">
+        {% if include.kind == "game" %}
+        <h2 class="pk-h2">About developer</h2>
+        <h3 class="pk-h3">{{ developer }}</h3>
+        {% assign about = k.about_developer | default: studio.boilerplate %}
+        {% if about and about != empty %}<div class="pk-prose">{{ about | markdownify }}</div>{% endif %}
+        {% if developer == studio.name %}<p><a href="/presskit/studio/">Studio press kit: {{ studio.name }} logo, factsheet and team →</a></p>{% endif %}
+        {% else %}
+        <h2 class="pk-h2">Team &amp; contact</h2>
+        {% endif %}
+
+        {% if k.credits.size > 0 %}
+        <h3 class="pk-h3">{% if include.kind == "game" %}Team{% else %}Team &amp; collaborators{% endif %}</h3>
+        <dl class="pk-credits">
+          {% for c in k.credits %}<div><dt>{% if c.url and c.url != empty %}<a href="{{ c.url }}" target="_blank" rel="noopener">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</dt><dd>{{ c.role }}</dd></div>{% endfor %}
+        </dl>
+        {% endif %}
+
+        {% if k.links.size > 0 %}
+        <h3 class="pk-h3">Additional links</h3>
+        <ul class="pk-list">{% for l in k.links %}<li><a href="{{ l.url }}" target="_blank" rel="noopener"><strong>{{ l.title }}</strong></a>{% if l.description and l.description != empty %} – {{ l.description }}{% endif %}</li>{% endfor %}</ul>
+        {% endif %}
+
+        {% assign contacts = k.contacts | default: studio.contacts %}
+        {% if contacts.size > 0 %}
+        <h3 class="pk-h3">Contact</h3>
+        <dl class="pk-credits">
+          {% for c in contacts %}<div><dt>{{ c.label }}</dt><dd>{% if c.email and c.email != empty %}<a href="mailto:{{ c.email }}">{{ c.email }}</a>{% elsif c.url and c.url != empty %}<a href="{{ c.url }}" target="_blank" rel="noopener">{{ c.url | remove: "https://" | remove: "http://" }}</a>{% endif %}</dd></div>{% endfor %}
+        </dl>
+        {% endif %}
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<script src="/assets/js/jszip.min.js" defer></script>
+<script src="/assets/js/presskit.js" defer></script>
