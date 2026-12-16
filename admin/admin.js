@@ -35,7 +35,7 @@
       { key: "title", label: "Title", type: "string", placeholder: "Release date trailer" },
       { key: "url", label: "YouTube / link", type: "string", placeholder: "https://www.youtube.com/watch?v=…" },
       { key: "file", label: "Or upload video", type: "file", accept: "video/mp4,video/webm" },
-      { key: "poster", label: "Thumbnail", type: "image" },
+      { key: "poster", label: "Thumbnail", type: "image", size: [1280, 720], crop: true },
     ] };
   const ACCOLADES = [
     { key: "awards", label: "Awards & recognition", type: "list", item: "award",
@@ -56,10 +56,10 @@
   ];
   const MEDIA_SECTIONS = [
     { title: "Trailers", icon: "🎬", fields: [TRAILERS, { key: "monetization", label: "Video monetization statement", type: "text", rows: 3 }] },
-    { title: "Screenshots", icon: "🖼️", fields: [{ key: "screenshots", label: "Screenshots", type: "gallery", hint: "Drop several at once. Drag to reorder. A “Download all as ZIP” button is made automatically." }] },
+    { title: "Screenshots", icon: "🖼️", fields: [{ key: "screenshots", label: "Screenshots", type: "gallery", size: [1920, 1080], crop: true, hint: "Use full-size screenshots straight from the game. Drop several at once, drag to reorder. ✂ crops one. A “Download all as ZIP” button is made automatically." }] },
     { title: "Logos & key art", icon: "✨", fields: [
-      { key: "logos", label: "Logos", type: "gallery", hint: "Transparent PNGs work best." },
-      { key: "key_art", label: "Key art / wallpapers", type: "gallery" },
+      { key: "logos", label: "Logos", type: "gallery", hint: "PNG with a transparent background, at least 1000 px wide. Not cropped — press need the full logo." },
+      { key: "key_art", label: "Key art / wallpapers", type: "gallery", size: [1920, 1080], crop: true, hint: "1920 × 1080 px or larger." },
       { key: "press_zip", label: "Custom press kit .zip (optional)", type: "file", accept: ".zip", hint: "Leave empty — the Download images button zips everything automatically." },
     ] },
     { title: "Accolades", icon: "🏆", fields: ACCOLADES },
@@ -79,8 +79,8 @@
       { key: "theme", label: "Page theme", type: "select", options: ["light", "dark"] },
     ] },
     { title: "Artwork", icon: "🎨", open: true, fields: [
-      { key: "cover_image", label: "Cover (portrait, 2:3)", type: "image", hint: "Your Steam library capsule (600×900) is perfect." },
-      { key: "header_image", label: "Banner (wide)", type: "image" },
+      { key: "cover_image", label: "Cover (portrait)", type: "image", size: [600, 900], crop: true, hint: "Your Steam library capsule is exactly this size. Also used on the press kit library card." },
+      { key: "header_image", label: "Banner (wide)", type: "image", size: [1920, 400], crop: true, hint: "A wide strip across the top. On very wide screens the top and bottom edges are trimmed a little, so keep the important part in the middle." },
     ] },
     { title: "Factsheet", icon: "📋", fields: [
       { key: "developer", label: "Developer", type: "string", placeholder: "Smoked Bacon Games (leave empty)" },
@@ -120,8 +120,8 @@
       { key: "boilerplate", label: "Boilerplate", type: "text", rows: 3, hint: "Short “About us” paragraph shown on every game's press kit." },
     ] },
     { title: "Artwork", icon: "🎨", fields: [
-      { key: "cover_image", label: "Cover / logo", type: "image" },
-      { key: "header_image", label: "Banner (wide)", type: "image" },
+      { key: "cover_image", label: "Cover / logo", type: "image", size: [600, 900], crop: true },
+      { key: "header_image", label: "Banner (wide)", type: "image", size: [1920, 400], crop: true, hint: "A wide strip across the top. Keep the important part in the middle." },
     ] },
     { title: "Social", icon: "🔗", fields: [
       { key: "social", label: "Social media", type: "list", item: "social link", badges: SOCIAL_SUGGESTIONS, fields: KV(["name", "Name", "Discord"], ["url", "Link", "https://…"]) },
@@ -140,7 +140,7 @@
       { key: "presskit", label: "Clicking the card opens", type: "kitlink" },
     ] },
     { title: "Picture", icon: "🖼️", open: true, fields: [
-      { key: "image", label: "Picture", type: "image", hint: "Leave empty to show the emoji icon instead." },
+      { key: "image", label: "Picture", type: "image", size: [1280, 800], crop: true, hint: "Leave empty to show the emoji icon instead. When cropping you can zoom out to fit the whole picture — the background colour fills the rest." },
       { key: "icon", label: "Emoji icon", type: "string", placeholder: "🎮", suggestions: ["🎮", "🐛", "🔒", "🧸", "🍩", "👾", "🚀", "🧩"] },
       { key: "background", label: "Background", type: "color" },
       { key: "image_fit", label: "Picture fit", type: "select", options: ["contain", "cover"], labels: ["Show whole picture", "Fill the box (may crop)"] },
@@ -455,7 +455,8 @@
   // ---------------------------------------------------------------- form widgets
   function fieldWrap(f, control, extra) {
     return h("div", { class: "field" + (f.type === "bool" ? " field--bool" : "") },
-      h("label", { class: "field__label" }, f.label, f.required ? h("span", { class: "req" }, " *") : null),
+      h("label", { class: "field__label" }, f.label, f.required ? h("span", { class: "req" }, " *") : null,
+        f.size ? h("span", { class: "size-chip", title: "Recommended size" }, "📐 " + sizeLabel(f.size)) : null),
       control,
       f.hint ? h("p", { class: "field__hint" }, f.hint) : null,
       extra || null);
@@ -564,9 +565,15 @@
         const draw = () => {
           grid.innerHTML = "";
           arr.forEach((item, i) => {
+            const dims = h("span", { class: "tile__dims" });
             const tile = h("div", { class: "tile", draggable: "true" },
-              h("img", { src: srcFor(item.image), alt: "" }),
+              h("img", { src: srcFor(item.image), alt: "", onload: (e) => showDims(dims, e.target, f.size) }),
+              dims,
               h("input", { type: "text", value: item.caption ?? "", placeholder: "Caption (optional)", oninput: (e) => { item.caption = e.target.value; markDirty(doc); } }),
+              f.crop ? h("button", { type: "button", class: "tile__crop", title: "Crop", onclick: async () => {
+                const p = await cropExisting(item.image, f.size);
+                if (p) { item.image = p; markDirty(doc); draw(); }
+              } }, "✂") : null,
               h("button", { type: "button", class: "tile__x", title: "Remove", onclick: () => { arr.splice(i, 1); markDirty(doc); draw(); } }, "×"));
             makeSortable(tile, arr, i, doc, draw);
             grid.append(tile);
@@ -585,21 +592,153 @@
   function fileBox(f, val, onChange, compact) {
     const isImage = f.type === "image";
     const accept = f.accept || (isImage ? "image/*" : "");
+    // New image: crop to the right shape first (if the field has a size), then upload.
+    const take = async (file) => {
+      if (!file) return;
+      if (isImage && f.crop && f.size && /^image\/(png|jpe?g|webp|gif)$/i.test(file.type)) file = await cropFile(file, f.size);
+      const p = file && addUpload(file);
+      if (p) onChange(p);
+    };
     if (val) {
       const name = decodeURIComponent(String(val).split("/").pop());
       const pending = S.uploads.has(String(val).replace(/^\//, "")) && !S.committed.has(String(val).replace(/^\//, ""));
+      const dims = h("span", { class: "filebox__dims" });
       return h("div", { class: "filebox" + (compact ? " filebox--compact" : "") },
-        isImage ? h("img", { src: srcFor(val), alt: "" })
+        isImage ? h("img", { src: srcFor(val), alt: "", onload: (e) => showDims(dims, e.target, f.size, isImage && f.crop ? async () => { const p = await cropExisting(val, f.size); if (p) onChange(p); } : null) })
           : /\.(mp4|webm)$/i.test(val) ? h("span", { class: "filebox__icon" }, "🎬") : h("span", { class: "filebox__icon" }, "📦"),
         h("div", { class: "filebox__meta" },
           h("span", { class: "filebox__name", title: val }, name),
+          isImage ? dims : null,
           pending ? h("span", { class: "badge-new" }, "new — uploads on save") : null,
           h("div", { class: "filebox__actions" },
-            h("label", { class: "linkbtn" }, "Replace", h("input", { type: "file", accept, hidden: true, onchange: (e) => { const p = e.target.files[0] && addUpload(e.target.files[0]); if (p) onChange(p); } })),
+            h("label", { class: "linkbtn" }, "Replace", h("input", { type: "file", accept, hidden: true, onchange: (e) => take(e.target.files[0]) })),
+            isImage && f.crop && f.size ? h("button", { type: "button", class: "linkbtn", onclick: async () => { const p = await cropExisting(val, f.size); if (p) onChange(p); } }, "✂ Crop") : null,
             h("button", { type: "button", class: "linkbtn linkbtn--danger", onclick: () => onChange("") }, "Remove"))));
     }
-    return dropZone(false, accept, (files) => { const p = addUpload(files[0]); if (p) onChange(p); },
+    return dropZone(false, accept, (files) => take(files[0]),
       compact ? "Add" : isImage ? "Drop an image or click to upload" : "Drop a file or click to upload", compact);
+  }
+
+  // ---------------------------------------------------------------- picture sizes & cropping
+  function ratioName(w, h) {
+    const g = (a, b) => (b ? g(b, a % b) : a), d = g(w, h);
+    const r = w / d + ":" + h / d;
+    return { "8:5": "16:10", "24:5": "wide strip" }[r] || r;
+  }
+  function sizeLabel([w, h]) { return w + " × " + h + " px (" + ratioName(w, h) + ")"; }
+  // Show an image's real size, and warn when its shape doesn't match the recommended one.
+  function showDims(el, img, size, onCrop) {
+    const w = img.naturalWidth, h0 = img.naturalHeight;
+    if (!w) return;
+    el.innerHTML = "";
+    el.append(w + " × " + h0 + " px");
+    if (size) {
+      const off = Math.abs(w / h0 - size[0] / size[1]) / (size[0] / size[1]);
+      if (off > 0.03) {
+        el.classList.add("is-warn");
+        el.append(" · ⚠ wrong shape, will be cut off", onCrop ? h("button", { type: "button", class: "linkbtn", onclick: onCrop }, " — crop it") : "");
+      } else if (w < size[0] * 0.75) {
+        el.classList.add("is-warn");
+        el.append(" · ⚠ small, may look blurry");
+      } else {
+        el.classList.add("is-ok");
+        el.append(" · ✓ good");
+      }
+    }
+  }
+  function loadImage(src) {
+    return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error("Couldn't open that image.")); i.src = src; });
+  }
+  async function cropFile(file, size) {
+    const url = URL.createObjectURL(file);
+    try {
+      const r = await openCropper(await loadImage(url), size, file.name, file.type);
+      return r === CROP_ORIGINAL ? file : r; // null = cancelled
+    }
+    finally { URL.revokeObjectURL(url); }
+  }
+  async function cropExisting(val, size) {
+    try {
+      const img = await loadImage(srcFor(val));
+      const name = decodeURIComponent(String(val).split("/").pop()).replace(/(\.[a-z0-9]+)?$/i, "-crop$1");
+      const file = await openCropper(img, size, name, /\.png$/i.test(val) ? "image/png" : "image/jpeg", true);
+      return file && file !== CROP_ORIGINAL ? addUpload(file) : null;
+    } catch (e) { toast(e.message, "error"); return null; }
+  }
+  const CROP_ORIGINAL = {};
+  // Crop window: the frame has the target shape; drag the picture, zoom with the slider or mouse wheel.
+  // Zooming out below "fill" is allowed — the empty space stays transparent (the card background shows through).
+  function openCropper(img, [TW, TH], name, type, isRecrop) {
+    return new Promise((resolve) => {
+      const iw = img.naturalWidth, ih = img.naturalHeight;
+      const maxW = Math.min(760, innerWidth - 80), maxH = Math.min(460, innerHeight - 260);
+      const k0 = Math.min(maxW / TW, maxH / TH);
+      const FW = Math.round(TW * k0), FH = Math.round(TH * k0);
+      const cover = Math.max(FW / iw, FH / ih), contain = Math.min(FW / iw, FH / ih);
+      let s = cover, x = (FW - iw * s) / 2, y = (FH - ih * s) / 2;
+      const pic = h("img", { src: img.src, alt: "", draggable: "false", class: "crop__img" });
+      const frame = h("div", { class: "crop__frame", style: { width: FW + "px", height: FH + "px" } }, pic);
+      const slider = h("input", { type: "range", min: "0", max: "1000", value: String(Math.round(toSlider(cover))) });
+      const info = h("span", { class: "muted small" });
+      function toSlider(v) { return (Math.log(v / contain) / Math.log((cover * 4) / contain)) * 1000; }
+      function fromSlider(t) { return contain * Math.pow((cover * 4) / contain, t / 1000); }
+      function clamp() {
+        const w = iw * s, hh = ih * s;
+        x = w >= FW ? Math.min(0, Math.max(FW - w, x)) : Math.max(0, Math.min(FW - w, x));
+        y = hh >= FH ? Math.min(0, Math.max(FH - hh, y)) : Math.max(0, Math.min(FH - hh, y));
+      }
+      function paint() {
+        clamp();
+        pic.style.width = iw * s + "px"; pic.style.height = ih * s + "px";
+        pic.style.transform = "translate(" + x + "px," + y + "px)";
+        const srcW = FW / s;
+        info.textContent = srcW < TW * 0.75 ? "⚠ Zoomed in a lot — the result may look blurry." : "Result: " + TW + " × " + TH + " px";
+      }
+      function zoomTo(ns) {
+        const cx = (FW / 2 - x) / s, cy = (FH / 2 - y) / s;
+        s = Math.max(contain, Math.min(cover * 4, ns));
+        x = FW / 2 - cx * s; y = FH / 2 - cy * s;
+        slider.value = String(Math.round(toSlider(s)));
+        paint();
+      }
+      slider.addEventListener("input", () => zoomTo(fromSlider(+slider.value)));
+      frame.addEventListener("wheel", (e) => { e.preventDefault(); zoomTo(s * (e.deltaY < 0 ? 1.08 : 1 / 1.08)); }, { passive: false });
+      let drag = null;
+      frame.addEventListener("pointerdown", (e) => { drag = { px: e.clientX, py: e.clientY, x, y }; frame.setPointerCapture(e.pointerId); frame.classList.add("grabbing"); });
+      frame.addEventListener("pointermove", (e) => { if (!drag) return; x = drag.x + e.clientX - drag.px; y = drag.y + e.clientY - drag.py; paint(); });
+      frame.addEventListener("pointerup", () => { drag = null; frame.classList.remove("grabbing"); });
+      const close = (result) => { document.removeEventListener("keydown", onKey); modal.remove(); resolve(result); };
+      const onKey = (e) => { if (e.key === "Escape") close(null); };
+      document.addEventListener("keydown", onKey);
+      const apply = () => {
+        clamp();
+        // Never upscale: if the chosen area has fewer pixels than the target, output at the source resolution.
+        const scaleOut = Math.min(TW / FW, 1 / s);
+        const OW = Math.round(FW * scaleOut), OH = Math.round(FH * scaleOut);
+        const canvas = h("canvas", { width: OW, height: OH });
+        const ctx = canvas.getContext("2d");
+        ctx.imageSmoothingQuality = "high";
+        const gaps = x > 0.5 || y > 0.5 || x + iw * s < FW - 0.5 || y + ih * s < FH - 0.5;
+        const png = gaps || /png|gif|webp/i.test(type);
+        if (!png) { ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, OW, OH); }
+        ctx.drawImage(img, x * scaleOut, y * scaleOut, iw * s * scaleOut, ih * s * scaleOut);
+        const outName = String(name || "image").replace(/(\.[a-z0-9]+)?$/i, png ? ".png" : ".jpg");
+        canvas.toBlob((blob) => close(new File([blob], outName, { type: png ? "image/png" : "image/jpeg" })), png ? "image/png" : "image/jpeg", 0.9);
+      };
+      const off = Math.abs(iw / ih - TW / TH) / (TW / TH);
+      const modal = h("div", { class: "modal", onclick: (e) => { if (e.target === modal) close(null); } },
+        h("div", { class: "modal__box" },
+          h("h3", {}, "✂ Crop picture"),
+          h("p", { class: "muted small" }, "Drag to move · scroll or use the slider to zoom · zoom all the way out to fit the whole picture. Recommended: " + sizeLabel([TW, TH]) + ". Your picture: " + iw + " × " + ih + " px" + (off <= 0.03 ? " (already the right shape)." : ".")),
+          h("div", { class: "crop__stage" }, frame),
+          h("div", { class: "crop__zoom" }, h("span", {}, "🔍"), slider, info),
+          h("div", { class: "crop__actions" },
+            h("button", { type: "button", class: "btn btn--ghost", onclick: () => close(null) }, "Cancel"),
+            isRecrop ? null : h("button", { type: "button", class: "btn btn--ghost", title: "Upload the picture as it is", onclick: () => close(CROP_ORIGINAL) }, "Use without cropping"),
+            h("button", { type: "button", class: "btn", onclick: apply }, "Crop & use"))));
+      document.body.append(modal);
+      paint();
+    });
   }
   function dropZone(multiple, accept, onFiles, text, compact) {
     const input = h("input", { type: "file", accept, multiple, hidden: true, onchange: (e) => e.target.files.length && onFiles([...e.target.files]) });
