@@ -1,4 +1,12 @@
 games:
+  - name: "Morang: clean and sort"
+    image: /assets/games/morang-icon-crop.png
+    background: "#f7fdda"
+    image_fit: contain
+    tag: In development
+    tag_style: highlight
+    description: A cozy cleaning and organizing simulator. You Mop, vacuum, unpack deliveries, and sort items onto their rightful shelves. Unlock helpful power-ups, discover hidden secrets, and bring order to chaos at your own pace.
+    presskit: /presskit/morang/
   - name: Sweet Merge
     image: /assets/games/asset-168-crop.png
     background: "#c9a8f0"
@@ -8,14 +16,6 @@ games:
     description: A sweet little merge game. Combine treats to bake bigger and tastier ones.
     button_label: Play in browser
     button_url: /play/
-  - name: "Morang: clean and sort"
-    image: /assets/games/morang-icon-crop.png
-    background: "#f7fdda"
-    image_fit: contain
-    tag: In development
-    tag_style: highlight
-    description: A cozy cleaning and organizing simulator. You Mop, vacuum, unpack deliveries, and sort items onto their rightful shelves. Unlock helpful power-ups, discover hidden secrets, and bring order to chaos at your own pace.
-    presskit: /presskit/morang/
   - name: Six in a row
     image: /assets/games/images-crop.jpg
     background: "linear-gradient(135deg, #2a201b, #3b2c24)"
