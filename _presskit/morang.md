@@ -1,60 +1,48 @@
 ---
 layout: presskit
-title: Morang
-# PLACEHOLDER CONTENT: replace everything marked TODO, then switch "listed" on.
+title: "Morang: sort and clean"
 listed: false
 theme: light
-cover_image: ""
-header_image: ""
-developer: ""
-developer_location: ""
-publisher: ""
-publisher_location: ""
+cover_image: /assets/presskit/Desc_title.png
+header_image: /assets/presskit/Trailer-cover 2.png
+developer: Smoked Bacon Gamed
+developer_location: India
+publisher: Smoked Bacon Games
+publisher_location: India
 platforms:
   - name: Steam
-    url: ""
-social: []
-website: ""
 release_status: In development
 release_dates:
   - platform: Steam
-    date: TBA
-prices: []
+    date: 26 February 2027
+prices:
+  - price: "6.99"
+    platform: Steam
 genres:
-  - "TODO: genre"
-languages: ""
-pitch: |-
-  TODO: Two or three sentences that sell Morang. What is it, what does the player do, and why is it special?
-description_heading: "TODO: one-line hook, e.g. The ultimate ... game"
-description: |-
-  TODO: The full description. Markdown works here:
-
-  **Bold sub-headings**, *italics*, and lists:
-
-  - like this
-  - and this
+  - Casual
+  - Tidy Up
+  - Sort
+languages: "English, French,\tItalian,\tGerman, Spanish - Sp, Japanese, Korean, Chinese simplified, Chinese traditional, Portuguese - Br, Portuguese - Po, Spanish - LA"
+description_heading: >-
+  Cozy cleaning and organizing simulator with over 2300 toys to sort and uncover
+  secrets
+description: >-
+  Morang is a cozy cleaning and organizing simulator where you turn a messy gift
+  shop into a perfectly organized store. Mop, vacuum, unpack deliveries, and
+  sort items onto their rightful shelves. Unlock helpful power-ups, discover
+  hidden secrets, and bring order to chaos at your own pace.
 features:
-  - "TODO: Key feature one"
-  - "TODO: Key feature two"
-  - "TODO: Key feature three"
-history: ""
-trailers: []
-monetization: >-
-  Smoked Bacon Games allows the contents of Morang to be published through video
-  broadcasting services for any commercial or non-commercial purposes. Monetization
-  of videos created containing assets from Morang is legally and explicitly allowed
-  by Smoked Bacon Games.
-screenshots: []
-logos: []
-key_art: []
-press_zip: ""
-awards: []
-quotes: []
-about_developer: ""
-credits:
-  - name: Smoked Bacon Games
-    role: Development
-    url: https://smokedbacongames.com
-links: []
-contacts: []
+  - Cleaning
+  - Sorting
+  - Tidy up the shop
+  - Find all easter eggs
+  - Find the hidden room
+screenshots:
+  - image: /assets/presskit/screenshots_rework_3.png
+  - image: /assets/presskit/screenshots_rework_9.png
+  - image: /assets/presskit/screenshots_rework_7.png
+  - image: /assets/presskit/screenshots_rework_8.png
+  - image: /assets/presskit/screenshots_rework_6.png
+key_art:
+  - image: /assets/presskit/Trailer-cover 2.png
 ---
