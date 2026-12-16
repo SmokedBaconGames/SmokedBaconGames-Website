@@ -1,6 +1,6 @@
 games:
   - name: Sweet Merge
-    image: /assets/presskit/Asset 168.png
+    image: /assets/games/asset-168-crop.png
     background: "#c9a8f0"
     image_fit: cover
     tag: Play now
@@ -9,23 +9,16 @@ games:
     button_label: Play in browser
     button_url: /play/
   - name: "Morang: clean and sort"
-    image: /assets/presskit/Morang_Icon.png
+    image: /assets/games/morang-icon-crop.png
     background: "#f7fdda"
     image_fit: contain
     tag: In development
     tag_style: highlight
-    description: >-
-      A cozy cleaning and organizing simulator. You Mop, vacuum, unpack
-      deliveries, and sort items onto their rightful shelves. Unlock helpful
-      power-ups, discover hidden secrets, and bring order to chaos at your own
-      pace.
+    description: A cozy cleaning and organizing simulator. You Mop, vacuum, unpack deliveries, and sort items onto their rightful shelves. Unlock helpful power-ups, discover hidden secrets, and bring order to chaos at your own pace.
     presskit: /presskit/morang/
   - name: Six in a row
-    image: /assets/presskit/images.jpg
+    image: /assets/games/images-crop.jpg
     background: "linear-gradient(135deg, #2a201b, #3b2c24)"
     image_fit: contain
     tag_style: muted
-    description: >-
-      Roll 6 sixes in a row and get lucky, else sleep on the couch til you do
-      so. Meet and learn about crazy neighbours, play Bingo. Use lucky charms to
-      push the dice to do your bidding
+    description: Roll 6 sixes in a row and get lucky, else sleep on the couch til you do so. Meet and learn about crazy neighbours, play Bingo. Use lucky charms to push the dice to do your bidding
