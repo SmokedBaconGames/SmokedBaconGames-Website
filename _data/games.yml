@@ -1,9 +1,6 @@
-# Homepage "What's on the grill" game cards, in display order.
-# Edit in the browser via Pages CMS ("Homepage games").
 games:
   - name: Sweet Merge
-    image: /assets/sweet-merge.png
-    icon: ""
+    image: /assets/presskit/Asset 168.png
     background: "#c9a8f0"
     image_fit: cover
     tag: Play now
@@ -11,37 +8,24 @@ games:
     description: A sweet little merge game. Combine treats to bake bigger and tastier ones.
     button_label: Play in browser
     button_url: /play/
-    presskit: ""
-  - name: Kawaii Toy Sort
-    image: /assets/kawaii-toy-sort.png
-    icon: ""
+  - name: "Morang: clean and sort"
+    image: /assets/presskit/Morang_Icon.png
     background: "#f7fdda"
     image_fit: contain
     tag: In development
     tag_style: highlight
-    description: A cozy sorting game. Tidy up shelves full of adorable toys and find the perfect spot for each one.
-    button_label: ""
-    button_url: ""
+    description: >-
+      A cozy cleaning and organizing simulator. You Mop, vacuum, unpack
+      deliveries, and sort items onto their rightful shelves. Unlock helpful
+      power-ups, discover hidden secrets, and bring order to chaos at your own
+      pace.
     presskit: /presskit/morang/
-  - name: Who Counted the Bugs Wrong
-    image: ""
-    icon: "🐛"
+  - name: Six in a row
+    image: /assets/presskit/images.jpg
     background: "linear-gradient(135deg, #2a201b, #3b2c24)"
     image_fit: contain
-    tag: Prototype
     tag_style: muted
-    description: A tower defense game where someone badly miscounted. Hold the line against millions of bugs.
-    button_label: ""
-    button_url: ""
-    presskit: ""
-  - name: Top Secret Project
-    image: ""
-    icon: "🔒"
-    background: "linear-gradient(135deg, #2a201b, #3b2c24)"
-    image_fit: contain
-    tag: Unannounced
-    tag_style: muted
-    description: Something new is cooking. Follow along to be first in line when we reveal it.
-    button_label: ""
-    button_url: ""
-    presskit: ""
+    description: >-
+      Roll 6 sixes in a row and get lucky, else sleep on the couch til you do
+      so. Meet and learn about crazy neighbours, play Bingo. Use lucky charms to
+      push the dice to do your bidding
