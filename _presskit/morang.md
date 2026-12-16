@@ -3,9 +3,9 @@ layout: presskit
 title: "Morang: sort and clean"
 listed: false
 theme: light
-cover_image: /assets/presskit/Desc_title.png
+cover_image: /assets/presskit/library_capsule.png
 header_image: /assets/presskit/Trailer-cover 2.png
-developer: Smoked Bacon Gamed
+developer: Smoked Bacon Games
 developer_location: India
 publisher: Smoked Bacon Games
 publisher_location: India
@@ -16,7 +16,7 @@ release_dates:
   - platform: Steam
     date: 26 February 2027
 prices:
-  - price: "6.99"
+  - price: $6.99
     platform: Steam
 genres:
   - Casual
@@ -43,6 +43,8 @@ screenshots:
   - image: /assets/presskit/screenshots_rework_7.png
   - image: /assets/presskit/screenshots_rework_8.png
   - image: /assets/presskit/screenshots_rework_6.png
+logos:
+  - image: /assets/presskit/library_logo_transparent.png
 key_art:
   - image: /assets/presskit/Trailer-cover 2.png
 ---
