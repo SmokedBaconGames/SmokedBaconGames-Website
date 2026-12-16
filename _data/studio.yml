@@ -1,0 +1,51 @@
+# Studio press kit, shown at /presskit/
+# Edit in the browser via Pages CMS ("Studio press kit"), or by hand here.
+name: Smoked Bacon Games
+tagline: An indie game studio cooking up small, crispy, delightfully weird games.
+based_in: ""            # e.g. "Kathmandu, Nepal". Leave empty to hide.
+founded: ""             # e.g. "October 2025". Leave empty to hide.
+website: https://smokedbacongames.com
+press_contact: hello@smokedbacongames.com
+theme: light
+cover_image: /assets/logo.png
+header_image: ""
+press_zip: ""
+social:
+  - name: X / Twitter
+    url: https://x.com/SmokedBaconGame
+  - name: Instagram
+    url: https://www.instagram.com/smokedbacongames/
+  - name: YouTube
+    url: https://www.youtube.com/@SmokedBaconGames
+  - name: Discord
+    url: https://discord.gg/vYF3GP3ptX
+  - name: itch.io
+    url: https://smokedbacongames.itch.io/
+
+# Short paragraph shown at the bottom of every game press kit ("About Smoked Bacon Games").
+boilerplate: >-
+  Smoked Bacon Games is a small independent game studio that believes games should
+  be fun first. We make charming, slightly silly games, polished until they're crispy.
+
+pitch: ""
+description: |-
+  Smoked Bacon Games is a small indie team that believes games should be fun first. We make games we'd want to play ourselves: charming, a bit silly, and polished until they're crispy.
+
+  We work in the open, care a lot about our players, and are always happy to chat with fellow developers, publishers and press.
+history: ""
+features: []
+trailers: []
+screenshots: []
+logos:
+  - image: /assets/logo.png
+    caption: Smoked Bacon Games logo (PNG)
+key_art: []
+awards: []
+quotes: []
+links: []
+credits: []
+contacts:
+  - label: Press & business inquiries
+    email: hello@smokedbacongames.com
+  - label: Discord
+    url: https://discord.gg/vYF3GP3ptX

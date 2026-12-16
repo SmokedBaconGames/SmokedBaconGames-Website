@@ -1,0 +1,15 @@
+# Jekyll config — GitHub Pages builds the site from this automatically.
+title: Smoked Bacon Games
+url: https://smokedbacongames.com
+
+collections:
+  presskit:
+    output: true
+    permalink: /presskit/:name/
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - docker-compose.yml
+  - README.md
+  - vendor

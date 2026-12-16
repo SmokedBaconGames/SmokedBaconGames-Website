@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }}{% if page.title != site.title %} — {{ site.title }}{% endif %}</title>
+  {% assign desc = page.tagline | default: page.description | strip_html | strip_newlines | truncate: 160 %}
+  <meta name="description" content="{{ desc | escape }}">
+  {% if page.listed == false %}<meta name="robots" content="noindex">{% endif %}
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:title" content="{{ page.title | escape }}">
+  <meta property="og:description" content="{{ desc | escape }}">
+  <meta property="og:image" content="{{ page.header_image | default: '/assets/logo.png' | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="/assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="/" class="nav__brand">
+        <img src="/assets/logo.png" alt="" width="40" height="36">
+        <span>Smoked Bacon Games</span>
+      </a>
+      <button class="nav__toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      <nav class="nav__links">
+        <a href="/#games">Games</a>
+        <a href="/#about">About</a>
+        <a href="/play/">Play</a>
+        <a href="/presskit/"{% if page.nav == "presskit" %} aria-current="page"{% endif %}>Press</a>
+        <a href="/#contact" class="btn btn--small">Say hi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+{{ content }}
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year"></span> Smoked Bacon Games. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

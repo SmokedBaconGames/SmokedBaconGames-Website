@@ -1,0 +1,14 @@
+# Local preview: run `docker compose up`, then open http://localhost:4000
+services:
+  site:
+    image: ruby:3.3
+    working_dir: /site
+    command: sh -c "bundle install --quiet && bundle exec jekyll serve --host 0.0.0.0 --force_polling --livereload"
+    ports:
+      - "4000:4000"
+      - "35729:35729"
+    volumes:
+      - .:/site
+      - bundle:/usr/local/bundle
+volumes:
+  bundle:

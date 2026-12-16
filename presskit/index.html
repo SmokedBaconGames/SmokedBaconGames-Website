@@ -1,0 +1,58 @@
+---
+layout: base
+nav: presskit
+title: Press Kits
+description: Press kits for games by Smoked Bacon Games. Factsheets, trailers, screenshots, logos and contact details.
+---
+{% assign studio = site.data.studio %}
+{% comment %} Unlisted kits are hidden on the live site but shown in local preview. {% endcomment %}
+{% if jekyll.environment == "production" %}
+  {% assign kits = site.presskit | where_exp: "d", "d.listed != false" | sort: "title" %}
+{% else %}
+  {% assign kits = site.presskit | sort: "title" %}
+{% endif %}
+
+<section class="section pk-lib">
+  <div class="container">
+    <span class="eyebrow">Press</span>
+    <h1 class="section__title">Press kits</h1>
+    <p class="section__lead">Factsheets, trailers, screenshots and logos for our games. Everything is free to use for coverage. Need something else? Email <a href="mailto:{{ studio.press_contact }}">{{ studio.press_contact }}</a>.</p>
+
+    {% if kits.size > 0 %}
+    <div class="pk-lib__grid">
+      {% for g in kits %}
+      <a class="pk-lib__card" href="{{ g.url }}">
+        <div class="pk-lib__art">
+          {% if g.cover_image and g.cover_image != empty %}
+            <img src="{{ g.cover_image }}" alt="{{ g.title }} cover art" loading="lazy">
+          {% elsif g.header_image and g.header_image != empty %}
+            <img src="{{ g.header_image }}" alt="{{ g.title }} key art" loading="lazy">
+          {% else %}
+            <span class="pk-lib__placeholder">{{ g.title }}</span>
+          {% endif %}
+          {% if g.listed == false %}<span class="pk-lib__flag">Unlisted · preview only</span>{% endif %}
+        </div>
+        <div class="pk-lib__body">
+          {% if g.release_status and g.release_status != empty %}<span class="tag{% unless g.release_status == 'Released' %} tag--muted{% endunless %}">{{ g.release_status }}</span>{% endif %}
+          <h2>{{ g.title }}</h2>
+          {% if g.genres.size > 0 %}<p class="pk-lib__meta">{{ g.genres | join: " · " }}</p>{% endif %}
+          {% if g.platforms.size > 0 %}<p class="pk-lib__meta">{{ g.platforms | map: "name" | join: ", " }}</p>{% endif %}
+          <span class="pk-lib__open">Open press kit →</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="pk-lib__empty">Press kits for our upcoming games will appear here soon.</p>
+    {% endif %}
+
+    <a class="pk-lib__studio" href="/presskit/studio/">
+      <img src="{{ studio.cover_image | default: '/assets/logo.png' }}" alt="" width="72" height="72">
+      <span>
+        <strong>Studio press kit</strong>
+        <span>{{ studio.name }} factsheet, logos, team and contact</span>
+      </span>
+      <span class="pk-lib__arrow">→</span>
+    </a>
+  </div>
+</section>

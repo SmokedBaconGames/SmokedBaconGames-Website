@@ -1,0 +1,247 @@
+# Pages CMS config: browser admin at https://app.pagescms.org
+# Log in with GitHub, pick this repo, and edit press kits with forms.
+# Every save is a commit to the repo; GitHub Pages redeploys in about a minute.
+
+media:
+  input: assets/presskit
+  output: /assets/presskit
+
+content:
+  - name: presskit
+    label: Game press kits
+    type: collection
+    path: _presskit
+    filename: "{primary}.md"
+    view:
+      fields: [title, listed, release_status]
+    fields:
+      - { name: layout, type: string, hidden: true, default: presskit }
+      - { name: title, label: Game name, type: string, required: true }
+      - { name: listed, label: Listed on the studio press page, type: boolean, default: false, description: "Off = page works by direct link only (good for embargoes)." }
+      - { name: theme, label: Page theme, type: select, default: light, options: { values: [light, dark] } }
+      - { name: cover_image, label: Cover art (portrait), type: image, description: "Tall capsule / box art, about 2:3. Shown top-left." }
+      - { name: header_image, label: Banner image (wide), type: image, description: "Wide art for the banner across the top." }
+      - { name: developer, label: Developer, type: string, description: "Leave empty for Smoked Bacon Games." }
+      - { name: developer_location, label: Developer based in, type: string, description: "Leave empty to use the studio location." }
+      - { name: publisher, label: Publisher, type: string }
+      - { name: publisher_location, label: Publisher based in, type: string }
+      - name: platforms
+        label: Platforms
+        type: object
+        list: true
+        description: "Name it Steam, itch.io, Google Play, App Store, Epic, GOG, Switch, PlayStation, Xbox... to get the matching icon."
+        fields:
+          - { name: name, label: Platform, type: string }
+          - { name: url, label: Store URL, type: string }
+      - name: social
+        label: Social media (leave empty to use the studio ones)
+        type: object
+        list: true
+        description: "Name it Discord, Reddit, Twitch, YouTube, X, Instagram, TikTok, Bluesky... to get the matching icon and colour."
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: url, label: URL, type: string }
+      - { name: website, label: Website, type: string }
+      - { name: release_status, label: Release status, type: select, options: { values: [Announced, In development, Pre-release, Early Access, Released] } }
+      - name: release_dates
+        label: Release dates
+        type: object
+        list: true
+        fields:
+          - { name: platform, label: Platform, type: string }
+          - { name: date, label: Date, type: string, description: "e.g. 10th February 2027, Q3 2027 or TBA" }
+      - name: prices
+        label: Regular price
+        type: object
+        list: true
+        fields:
+          - { name: price, label: Price, type: string, description: "e.g. $9.99 or Free" }
+          - { name: platform, label: Platform, type: string }
+      - { name: genres, label: Genres, type: string, list: true }
+      - { name: languages, label: Languages, type: string }
+      - { name: pitch, label: Pitch, type: text, description: "Short paragraph. Markdown supported." }
+      - { name: description_heading, label: Description hook line, type: string }
+      - { name: description, label: Description, type: text, description: "Long description. Markdown supported: **bold**, *italic*, - lists." }
+      - { name: features, label: Features, type: string, list: true }
+      - { name: history, label: History, type: text, description: "Optional. Markdown supported." }
+      - name: trailers
+        label: Trailers
+        type: object
+        list: true
+        description: "Add a YouTube link, or upload a video file (keep files under ~50 MB; use YouTube for bigger ones)."
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: url, label: Link (YouTube or other), type: string }
+          - { name: file, label: Video file (mp4/webm), type: file }
+          - { name: poster, label: Thumbnail image, type: image }
+      - name: screenshots
+        label: Screenshots
+        type: object
+        list: true
+        description: "A Download all as ZIP button is made automatically."
+        fields:
+          - { name: image, label: Image, type: image }
+          - { name: caption, label: Caption, type: string }
+      - name: logos
+        label: Logos
+        type: object
+        list: true
+        description: "Transparent PNGs work best."
+        fields:
+          - { name: image, label: Image, type: image }
+          - { name: caption, label: Caption, type: string }
+      - name: key_art
+        label: Key art / wallpapers
+        type: object
+        list: true
+        fields:
+          - { name: image, label: Image, type: image }
+          - { name: caption, label: Caption, type: string }
+      - { name: press_zip, label: Custom press kit .zip (optional), type: file, description: "Leave empty: the Download images button zips everything on the page automatically." }
+      - { name: monetization, label: Video monetization statement, type: text }
+      - name: awards
+        label: Awards & recognition
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Award, type: string }
+          - { name: detail, label: "Detail (event, year)", type: string }
+      - name: quotes
+        label: Pullquotes
+        type: object
+        list: true
+        fields:
+          - { name: quote, label: Quote, type: text }
+          - { name: author, label: Author (optional), type: string }
+          - { name: outlet, label: Outlet, type: string }
+          - { name: url, label: Article URL, type: string }
+      - { name: about_developer, label: About developer, type: text, description: "Leave empty to use the studio boilerplate." }
+      - name: credits
+        label: Team / credits
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: role, label: Role, type: string }
+          - { name: url, label: URL, type: string }
+      - name: links
+        label: Additional links
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: url, label: URL, type: string }
+          - { name: description, label: Description, type: string }
+      - name: contacts
+        label: Contact
+        type: object
+        list: true
+        description: "Leave empty on a game to use the studio contacts."
+        fields:
+          - { name: label, label: Label, type: string }
+          - { name: email, label: Email, type: string }
+          - { name: url, label: URL, type: string }
+
+  - name: studio
+    label: Studio press kit
+    type: file
+    path: _data/studio.yml
+    fields:
+      - { name: name, label: Studio name, type: string }
+      - { name: tagline, label: Tagline, type: string }
+      - { name: based_in, label: Based in, type: string }
+      - { name: founded, label: Founding date, type: string }
+      - { name: press_contact, label: Press contact email, type: string }
+      - { name: boilerplate, label: Boilerplate, type: text, description: "Short About-the-studio paragraph shown on every game press kit." }
+      - { name: theme, label: Page theme, type: select, default: light, options: { values: [light, dark] } }
+      - { name: cover_image, label: Cover art (portrait), type: image, description: "Tall capsule / box art, about 2:3. Shown top-left." }
+      - { name: header_image, label: Banner image (wide), type: image, description: "Wide art for the banner across the top." }
+      - name: social
+        label: Social media
+        type: object
+        list: true
+        description: "Name it Discord, Reddit, Twitch, YouTube, X, Instagram, TikTok, Bluesky... to get the matching icon and colour."
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: url, label: URL, type: string }
+      - { name: website, label: Website, type: string }
+      - { name: pitch, label: Pitch, type: text, description: "Short paragraph. Markdown supported." }
+      - { name: description_heading, label: Description hook line, type: string }
+      - { name: description, label: Description, type: text, description: "Long description. Markdown supported: **bold**, *italic*, - lists." }
+      - { name: features, label: Features, type: string, list: true }
+      - { name: history, label: History, type: text, description: "Optional. Markdown supported." }
+      - name: trailers
+        label: Trailers
+        type: object
+        list: true
+        description: "Add a YouTube link, or upload a video file (keep files under ~50 MB; use YouTube for bigger ones)."
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: url, label: Link (YouTube or other), type: string }
+          - { name: file, label: Video file (mp4/webm), type: file }
+          - { name: poster, label: Thumbnail image, type: image }
+      - name: screenshots
+        label: Screenshots
+        type: object
+        list: true
+        description: "A Download all as ZIP button is made automatically."
+        fields:
+          - { name: image, label: Image, type: image }
+          - { name: caption, label: Caption, type: string }
+      - name: logos
+        label: Logos
+        type: object
+        list: true
+        description: "Transparent PNGs work best."
+        fields:
+          - { name: image, label: Image, type: image }
+          - { name: caption, label: Caption, type: string }
+      - name: key_art
+        label: Key art / wallpapers
+        type: object
+        list: true
+        fields:
+          - { name: image, label: Image, type: image }
+          - { name: caption, label: Caption, type: string }
+      - { name: press_zip, label: Custom press kit .zip (optional), type: file, description: "Leave empty: the Download images button zips everything on the page automatically." }
+      - name: awards
+        label: Awards & recognition
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Award, type: string }
+          - { name: detail, label: "Detail (event, year)", type: string }
+      - name: quotes
+        label: Pullquotes
+        type: object
+        list: true
+        fields:
+          - { name: quote, label: Quote, type: text }
+          - { name: author, label: Author (optional), type: string }
+          - { name: outlet, label: Outlet, type: string }
+          - { name: url, label: Article URL, type: string }
+      - name: credits
+        label: Team / credits
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: role, label: Role, type: string }
+          - { name: url, label: URL, type: string }
+      - name: links
+        label: Additional links
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: url, label: URL, type: string }
+          - { name: description, label: Description, type: string }
+      - name: contacts
+        label: Contact
+        type: object
+        list: true
+        description: "Leave empty on a game to use the studio contacts."
+        fields:
+          - { name: label, label: Label, type: string }
+          - { name: email, label: Email, type: string }
+          - { name: url, label: URL, type: string }

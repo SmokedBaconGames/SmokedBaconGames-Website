@@ -1,0 +1,4 @@
+{%- comment -%} Params: files (array of URLs), name (zip file name), label, class {%- endcomment -%}
+{%- if include.files and include.files.size > 0 -%}
+<button type="button" class="{{ include.class | default: 'pk-zip' }}" data-zip='{{ include.files | jsonify | escape }}' data-zip-name="{{ include.name | slugify }}">{% include icons/download.svg %}<span data-zip-text>{{ include.label }}</span> <span data-zip-size></span></button>
+{%- endif -%}
