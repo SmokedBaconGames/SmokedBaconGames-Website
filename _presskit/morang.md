@@ -1,7 +1,7 @@
 ---
 layout: presskit
 title: "Morang: sort and clean"
-listed: false
+listed: true
 theme: light
 cover_image: /assets/presskit/library_capsule.png
 header_image: /assets/presskit/Trailer-cover 2.png
