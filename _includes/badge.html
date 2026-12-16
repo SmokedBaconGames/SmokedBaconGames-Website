@@ -5,5 +5,4 @@
   {%- if b_name contains b.match -%}{%- assign b_icon = b.icon -%}{%- assign b_color = b.color -%}{%- break -%}{%- endif -%}
 {%- endfor -%}
 {%- if include.style == "light" -%}{%- assign b_icon = "globe" -%}{%- assign b_color = "" -%}{%- endif -%}
-{%- capture b_icon_file -%}icons/{{ b_icon }}.svg{%- endcapture -%}
-<{% if include.url and include.url != empty %}a href="{{ include.url }}" target="_blank" rel="noopener"{% else %}span{% endif %} class="pk-badge{% if b_color == empty %} pk-badge--plain{% endif %}"{% if b_color != empty %} style="--badge: {{ b_color }}"{% endif %}>{% include {{ b_icon_file }} %}<span>{{ include.name }}</span></{% if include.url and include.url != empty %}a{% else %}span{% endif %}>
+<{% if include.url and include.url != empty %}a href="{{ include.url }}" target="_blank" rel="noopener"{% else %}span{% endif %} class="pk-badge{% if b_color == empty %} pk-badge--plain{% endif %}"{% if b_color != empty %} style="--badge: {{ b_color }}"{% endif %}>{{ site.data.icons[b_icon] }}<span>{{ include.name }}</span></{% if include.url and include.url != empty %}a{% else %}span{% endif %}>

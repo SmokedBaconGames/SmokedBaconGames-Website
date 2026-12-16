@@ -67,7 +67,7 @@
       </nav>
 
       {% if k.press_zip and k.press_zip != empty %}
-        <a class="pk-zip pk-zip--big" href="{{ k.press_zip }}" download>{% include icons/download.svg %}<span>Download press kit</span></a>
+        <a class="pk-zip pk-zip--big" href="{{ k.press_zip }}" download>{{ site.data.icons.download }}<span>Download press kit</span></a>
       {% else %}
         {% include zip-button.html files=all_files name=zip_base label="Download images" class="pk-zip pk-zip--big" %}
       {% endif %}
@@ -203,7 +203,7 @@
           <figure class="pk-trailer">
             <figcaption>
               {% if v.url and v.url != empty %}<a href="{{ v.url }}" target="_blank" rel="noopener">{{ v.title | default: "Trailer" }} (link)</a>{% else %}<span>{{ v.title | default: "Trailer" }}</span>{% endif %}
-              {% if v.file and v.file != empty %}<a class="pk-dl" href="{{ v.file }}" download>{% include icons/download.svg %} Download video</a>{% endif %}
+              {% if v.file and v.file != empty %}<a class="pk-dl" href="{{ v.file }}" download>{{ site.data.icons.download }} Download video</a>{% endif %}
             </figcaption>
             {% if v.file and v.file != empty %}
               <video class="pk-video" src="{{ v.file }}" controls preload="metadata"{% if v.poster and v.poster != empty %} poster="{{ v.poster }}"{% endif %}></video>
