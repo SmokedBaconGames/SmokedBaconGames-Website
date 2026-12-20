@@ -48,7 +48,7 @@ key_art:
   - image: /assets/presskit/morang/library-header.png
 social:
   - name: Discord
-    url: cord.com/invite/vYF3GP3ptX
+    url: https://discord.com/invite/vYF3GP3ptX
   - name: YouTube
     url: https://www.youtube.com/watch?v=RgTRt43O3bQ
 trailers:
