@@ -1,6 +1,6 @@
 games:
   - name: "Morang: clean and sort"
-    image: /assets/games/morang-icon-crop.png
+    image: /assets/games/store-capsule-main.png
     background: "#f7fdda"
     image_fit: contain
     tag: In development

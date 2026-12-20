@@ -1,9 +1,9 @@
 ---
 layout: presskit
-title: "Morang: sort and clean"
+title: "Morang: clean and sort"
 listed: true
-theme: light
-cover_image: /assets/presskit/library_capsule.png
+theme: dark
+cover_image: /assets/presskit/morang/library-capsule.png
 header_image: /assets/presskit/morang/bg.jpg
 developer: Smoked Bacon Games
 developer_location: India
@@ -11,7 +11,8 @@ publisher: Smoked Bacon Games
 publisher_location: India
 platforms:
   - name: Steam
-release_status: In development
+    url: https://store.steampowered.com/app/5849570/Morang_clean_and_sort/
+release_status: Announced
 release_dates:
   - platform: Steam
     date: 26 February 2027
@@ -37,15 +38,26 @@ screenshots:
   - image: /assets/presskit/screenshots_rework_7.png
   - image: /assets/presskit/screenshots_rework_8.png
   - image: /assets/presskit/screenshots_rework_6.png
+  - image: /assets/presskit/morang/screenshots-rework-10.png
+  - image: /assets/presskit/morang/screenshots-rework-5.png
+  - image: /assets/presskit/morang/screenshots-rework-2.png
 logos:
-  - image: /assets/presskit/library_logo_transparent.png
+  - image: /assets/presskit/morang/icon-33-2.png
+  - image: /assets/presskit/morang/library-logo-transparent.png
 key_art:
-  - image: /assets/presskit/Trailer-cover 2.png
-social: []
-trailers: []
+  - image: /assets/presskit/morang/library-header.png
+social:
+  - name: Discord
+    url: cord.com/invite/vYF3GP3ptX
+  - name: YouTube
+    url: https://www.youtube.com/watch?v=RgTRt43O3bQ
+trailers:
+  - url: https://www.youtube.com/watch?v=RgTRt43O3bQ
+    title: Announcement Trailer
 awards: []
 quotes: []
 credits: []
 links: []
 contacts: []
+pitch: Morang is a cozy cleaning and sorting game about a messy gift shop. Mop the floors, unpack deliveries and put items on their shelves at your own pace.
 ---
