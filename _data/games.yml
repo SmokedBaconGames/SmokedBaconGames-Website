@@ -3,7 +3,7 @@ games:
     image: /assets/games/store-capsule-main.png
     background: "#f7fdda"
     image_fit: contain
-    tag: In development
+    tag: Coming soon
     tag_style: highlight
     description: A cozy cleaning and organizing simulator. You Mop, vacuum, unpack deliveries, and sort items onto their rightful shelves. Unlock helpful power-ups, discover hidden secrets, and bring order to chaos at your own pace.
     presskit: /presskit/morang/
